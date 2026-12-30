@@ -43,49 +43,19 @@
                 android:title="@string/snack_no_updates_found"
                 android:titleTextAppearance="@style/CollapsingToolbarTitle.Collapsed"
                 android:background="@android:color/transparent"
-                app:layout_collapseMode="pin" />
-
-            <LinearLayout
-                android:id="@+id/appblayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:animateLayoutChanges="true"
-                android:background="@android:color/transparent"
-                android:orientation="horizontal">
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1" />
+                app:layout_collapseMode="pin">
 
                 <ImageButton
                     android:id="@+id/launchSettings"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-light"
-                    android:paddingBottom="16dp"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="56sp"
-                    tools:text="EtherealOS"/>
-
-                <TextView
-                    android:id="@+id/header_build_version"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/header_title"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="12sp"
-                    tools:text="Android 13" 
-                    app:srcCompat="@drawable/ic_menu_preferences"/>
-                    
-                <!-- <TextView   
-		    android:layout_gravity="center_vertical|end"
-		    android:layout_margin="32dp"
-		    android:background="?attr/selectableItemBackgroundBorderless"
-		    android:tint="?android:attr/textColorPrimary"
-		    app:srcCompat="@drawable/ic_menu_preferences" /> -->               
-				    
-            </LinearLayout>
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="16dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/menu_preferences"
+                    android:src="@drawable/ic_menu_preferences"
+                    android:tint="?android:attr/textColorPrimary" />
+            </Toolbar>
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
     </com.google.android.material.appbar.AppBarLayout>
