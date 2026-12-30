@@ -507,10 +507,12 @@ public class UpdaterService extends Service {
     }
 
     private void setNotificationTitle(UpdateInfo update) {
-        String buildDate = StringGenerator.getDateLocalizedUTC(this,
-                DateFormat.MEDIUM, update.getTimestamp());
-        String buildInfo = getString(R.string.list_build_version_date,
-                update.getVersion(), buildDate);
+        // UpdateImporter already includes the localized date in the local version.
+        String buildInfo = Update.LOCAL_ID.equals(update.getDownloadId())
+                ? getString(R.string.list_build_version, update.getVersion())
+                : getString(R.string.list_build_version_date, update.getVersion(),
+                        StringGenerator.getDateLocalizedUTC(this, DateFormat.MEDIUM,
+                                update.getTimestamp()));
         mNotificationStyle.setBigContentTitle(buildInfo);
         mNotificationBuilder.setContentTitle(buildInfo);
     }
